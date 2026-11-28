@@ -211,3 +211,13 @@ func TestValidateCreateAuditoriumRequestRejectsWhitespaceOnlyName(t *testing.T) 
 		t.Fatal("expected whitespace-only auditorium name to be rejected")
 	}
 }
+
+func TestValidateCreateAuditoriumRequestAcceptsUnicodeName(t *testing.T) {
+	req := models.CreateAuditoriumRequest{
+		Name: "İstanbul Salonu",
+	}
+
+	if err := ValidateCreateAuditoriumRequest(req); err != nil {
+		t.Fatalf("expected valid Unicode auditorium name, got error: %v", err)
+	}
+}
