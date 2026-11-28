@@ -202,3 +202,12 @@ func TestValidateCreateSeatsRequestAcceptsMaximumRowLabelLength(t *testing.T) {
 		t.Fatalf("expected 128-character row label to be accepted, got error: %v", err)
 	}
 }
+
+func TestValidateCreateAuditoriumRequestRejectsWhitespaceOnlyName(t *testing.T) {
+	req := models.CreateAuditoriumRequest{Name: "   "}
+	req.Normalize()
+
+	if err := ValidateCreateAuditoriumRequest(req); err == nil {
+		t.Fatal("expected whitespace-only auditorium name to be rejected")
+	}
+}
