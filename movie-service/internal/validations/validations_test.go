@@ -221,3 +221,14 @@ func TestValidateCreateAuditoriumRequestAcceptsUnicodeName(t *testing.T) {
 		t.Fatalf("expected valid Unicode auditorium name, got error: %v", err)
 	}
 }
+
+func TestValidateCreateAuditoriumRequestAcceptsNameWithSurroundingWhitespace(t *testing.T) {
+	req := models.CreateAuditoriumRequest{
+		Name: "  Cinema Hall  ",
+	}
+	req.Normalize()
+
+	if err := ValidateCreateAuditoriumRequest(req); err != nil {
+		t.Fatalf("expected normalized auditorium name to be accepted, got error: %v", err)
+	}
+}
